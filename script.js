@@ -1,6 +1,6 @@
 
 const CATALOG_URL =
-    "https://raw.githubusercontent.com/Dracohzf/osint-brazuca/refs/heads/main/data/index.json";
+    "https://raw.githubusercontent.com/Dracohzf/osint-brazuca/main/data/sources.json";
 
 const elements = {
     search: document.getElementById("search-input"),
@@ -35,9 +35,7 @@ function validURL(value) {
 function createCategories() {
     const categories = [
         ...new Set(
-            sources
-                .map(item => item.categoria)
-                .filter(Boolean)
+            sources.map(item => item.categoria).filter(Boolean)
         )
     ].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
@@ -63,36 +61,37 @@ function createCard(source) {
     category.textContent = source.categoria || "Sem categoria";
 
     const title = document.createElement("h3");
-    title.textContent = source.fonte || "Fonte sem nome";
+    title.textContent = source.nome || "Fonte sem nome";
 
     const description = document.createElement("p");
     description.textContent =
         source.descricao || "Sem descrição disponível.";
 
-    card.append(category, title, description);
-
     const details = document.createElement("p");
     details.style.marginTop = "10px";
-
-    const region = source.tipo_fonte || "Não informado";
-    const state = source.uf ? ` • ${source.uf}` : "";
-
     details.textContent =
-        `Abrangência: ${region}${state}`;
+        `Abrangência: ${source.tipo_fonte || "Não informada"}`;
 
-    card.appendChild(details);
+    card.append(category, title, description, details);
 
-    if (validURL(source.url)) {
+    const links = Array.isArray(source.links) ? source.links : [];
+
+    links.forEach(item => {
+        if (!item || !validURL(item.url)) return;
+
         const link = document.createElement("a");
-
         link.className = "source-link";
-        link.href = source.url;
+        link.href = item.url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.textContent = "ACESSAR FONTE ↗";
+
+        const label = item.label || "Acessar fonte";
+        const state = item.uf ? ` (${item.uf})` : "";
+
+        link.textContent = `${label}${state} ↗`;
 
         card.appendChild(link);
-    }
+    });
 
     return card;
 }
@@ -100,26 +99,28 @@ function createCard(source) {
 function renderSources() {
     const term = normalize(elements.search.value);
     const category = elements.category.value;
-    const type = elements.type.value;
+    const type = normalize(elements.type.value);
 
     const filtered = sources.filter(source => {
+        const linksText = (source.links || [])
+            .map(link => `${link.label || ""} ${link.url || ""} ${link.uf || ""}`)
+            .join(" ");
+
         const searchable = normalize([
-            source.fonte,
+            source.nome,
             source.categoria,
             source.descricao,
             source.tipo_fonte,
-            source.uf
+            linksText
         ].join(" "));
 
         const matchesSearch = searchable.includes(term);
         const matchesCategory =
             !category || source.categoria === category;
         const matchesType =
-            !type || source.tipo_fonte === type;
+            !type || normalize(source.tipo_fonte) === type;
 
-        return matchesSearch &&
-            matchesCategory &&
-            matchesType;
+        return matchesSearch && matchesCategory && matchesType;
     });
 
     elements.list.replaceChildren();
@@ -169,11 +170,11 @@ async function loadCatalog() {
 
         const data = await response.json();
 
-        if (!data || !Array.isArray(data.links)) {
+        if (!data || !Array.isArray(data.sources)) {
             throw new Error("Formato do catálogo inválido.");
         }
 
-        sources = data.links.filter(item =>
+        sources = data.sources.filter(item =>
             item && typeof item === "object"
         );
 
@@ -191,12 +192,12 @@ async function loadCatalog() {
         elements.categories.textContent = "—";
         elements.count.textContent = "Falha no carregamento";
 
-        elements.list.innerHTML = "";
+        elements.list.replaceChildren();
 
         const message = document.createElement("div");
         message.className = "empty-state";
         message.textContent =
-            "Não foi possível carregar o catálogo. Verifique sua conexão e tente novamente.";
+            "Não foi possível carregar o catálogo. Tente novamente mais tarde.";
 
         elements.list.appendChild(message);
     }
