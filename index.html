@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>Demon Eyes | OSINT Platform</title>
+    <meta name="description" content="Demon Eyes - Plataforma de organização de fontes públicas OSINT.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">DE</div>
+                <div>
+                    <h2>DEMON EYES</h2>
+                    <span>INTELLIGENCE PLATFORM</span>
+                </div>
+            </div>
+
+            <div class="menu-label">MENU PRINCIPAL</div>
+
+            <nav>
+                <a href="#dashboard" class="nav-item active">
+                    <span>◈</span> Dashboard
+                </a>
+                <a href="#catalogo" class="nav-item">
+                    <span>⌕</span> Catálogo OSINT
+                </a>
+                <a href="#categorias" class="nav-item">
+                    <span>▦</span> Categorias
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="status">
+                    <span class="status-dot"></span>
+                    SISTEMA INICIADO
+                </div>
+                <p>DEMON EYES © 2026</p>
+                <small>Open Source Intelligence</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="breadcrumb">
+                    <span>DEMON EYES</span> / Dashboard
+                </div>
+                <div class="top-status">
+                    <span class="status-dot"></span>
+                    ONLINE
+                </div>
+            </header>
+
+            <section id="dashboard" class="welcome">
+                <span class="eyebrow">INTELLIGENCE CENTER</span>
+                <h1>Central de <span>Inteligência.</span></h1>
+                <p>
+                    Explore e organize fontes abertas de informação
+                    em um único ambiente.
+                </p>
+            </section>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <span>FONTES DISPONÍVEIS</span>
+                    <strong id="total-fontes">---</strong>
+                </div>
+                <div class="stat-card">
+                    <span>CATEGORIAS</span>
+                    <strong id="total-categorias">---</strong>
+                </div>
+                <div class="stat-card">
+                    <span>STATUS DO CATÁLOGO</span>
+                    <strong id="status-catalogo">CARREGANDO</strong>
+                </div>
+            </section>
+
+            <section id="catalogo" class="catalog-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">DATABASE EXPLORER</span>
+                        <h2>Catálogo de fontes</h2>
+                        <p>Pesquise e encontre fontes públicas.</p>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Pesquisar fontes ou categorias..."
+                        autocomplete="off"
+                    >
+
+                    <select id="category-filter">
+                        <option value="">Todas as categorias</option>
+                    </select>
+
+                    <select id="type-filter">
+                        <option value="">Todos os tipos</option>
+                        <option value="federal">Federal</option>
+                        <option value="estadual">Estadual</option>
+                        <option value="internacional">Internacional</option>
+                    </select>
+                </div>
+
+                <div class="results-heading">
+                    <span id="results-count">Carregando fontes...</span>
+                </div>
+
+                <div id="sources-list" class="sources-grid">
+                    <div class="loading">
+                        <span class="loader"></span>
+                        <p>Carregando catálogo OSINT...</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer>
+                <p>DEMON EYES — INTELLIGENCE PLATFORM</p>
+                <span>Fontes públicas • Pesquisa responsável</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
