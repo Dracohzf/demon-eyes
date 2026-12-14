@@ -522,3 +522,75 @@ footer {
     object-fit: contain;
     display: block;
 }
+
+/* CATEGORIAS DE PESQUISA */
+
+.categories-section {
+    padding: 20px 0 65px;
+    scroll-margin-top: 25px;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.category-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 210px;
+    transition: .25s ease;
+}
+
+.category-card:hover {
+    background: var(--surface-hover);
+    border-color: var(--red);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #e3263612;
+}
+
+.category-icon {
+    color: var(--red);
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.category-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.category-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.category-action {
+    color: #ff5364;
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: auto;
+}
+
+.category-card:hover .category-action {
+    color: white;
+}
+
+@media (max-width: 850px) {
+    .categories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+}
